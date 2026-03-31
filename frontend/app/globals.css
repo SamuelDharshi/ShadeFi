@@ -1,0 +1,104 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #ffffff;
+  --foreground: #000000;
+  --primary: #10B981; /* Emerald Green */
+  --primary-foreground: #ffffff;
+  --secondary: #f0fdf4; /* Very light green */
+  --secondary-foreground: #064e3b;
+  --muted: #f9fafb;
+  --muted-foreground: #6b7280;
+  --accent: #10B981;
+  --accent-foreground: #ffffff;
+  --destructive: #ef4444;
+  --destructive-foreground: #fafafa;
+  --border: #000000;
+  --input: #000000;
+  --ring: #10B981;
+  --radius: 0px;
+}
+
+/* We override dark mode to stay WHITE AND GREEN as requested */
+.dark {
+  --background: #ffffff;
+  --foreground: #000000;
+  --primary: #10B981;
+  --primary-foreground: #ffffff;
+  --secondary: #f0fdf4;
+  --secondary-foreground: #064e3b;
+  --muted: #f9fafb;
+  --muted-foreground: #6b7280;
+  --accent: #10B981;
+  --accent-foreground: #ffffff;
+  --border: #000000;
+  --input: #000000;
+  --ring: #10B981;
+}
+
+@theme inline {
+  --font-sans: "var(--font-sans)", system-ui, sans-serif;
+  --font-mono: "var(--font-mono)", monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-none: 0px;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    border-radius: 0 !important;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer components {
+  .brutalist-card {
+    @apply border-4 border-black bg-white text-black shadow-[8px_8px_0px_0px_#10B981] transition-all;
+  }
+  
+  .brutalist-button {
+    @apply border-4 border-black bg-black px-8 py-4 font-black uppercase tracking-widest text-white shadow-[6px_6px_0px_0px_#10B981] transition-all hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none active:translate-x-[6px] active:translate-y-[6px];
+  }
+
+  .brutalist-button-primary {
+    @apply border-4 border-black bg-[#10B981] px-8 py-4 font-black uppercase tracking-widest text-white shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-all hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none active:translate-x-[6px] active:translate-y-[6px];
+  }
+
+  .encrypted-text {
+    @apply font-mono tracking-tighter bg-[#10B981]/10 text-[#10B981] px-1 blur-[3px] hover:blur-none transition-all duration-500 cursor-help;
+  }
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.animate-shimmer {
+  animation: shimmer 2s infinite;
+}
+
+/* Custom transitions */
+.page-transition {
+  @apply transition-all duration-500 ease-in-out;
+}
+
